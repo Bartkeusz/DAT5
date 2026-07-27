@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Łowca Cen</title>
+  <meta name="description" content="Monitor cen polskich sklepów">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/style.css">
+  <!-- iOS: home screen icon + standalone look -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Łowca Cen">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <h1>🔥 Łowca Cen</h1>
+    <button id="btn-refresh" class="icon-btn" title="Sprawdź ceny teraz" aria-label="Sprawdź ceny teraz">⟳</button>
+  </div>
+  <p id="status-line" class="status">Ładowanie…</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-view="produkty" role="tab">Produkty</button>
+  <button class="tab" data-view="alerty" role="tab">Alerty</button>
+  <button class="tab" data-view="dodaj" role="tab">Dodaj</button>
+  <button class="tab" data-view="ustawienia" role="tab">Ustawienia</button>
+</nav>
+
+<main>
+  <!-- (a) product list -->
+  <section id="view-produkty" class="view active">
+    <div id="products" class="cards"></div>
+  </section>
+
+  <!-- (b) price history for one product -->
+  <section id="view-historia" class="view">
+    <button class="link-btn" id="btn-back">‹ Wróć do listy</button>
+    <h2 id="historia-tytul"></h2>
+    <div class="range-picker">
+      <button class="chip" data-dni="7">7 dni</button>
+      <button class="chip active" data-dni="30">30 dni</button>
+      <button class="chip" data-dni="90">90 dni</button>
+    </div>
+    <div id="chart-wrap" class="chart-wrap"></div>
+    <div id="chart-legend" class="legend"></div>
+    <div id="historia-akcje" class="row-actions"></div>
+  </section>
+
+  <!-- (c) alerts -->
+  <section id="view-alerty" class="view">
+    <div id="alerts" class="cards"></div>
+  </section>
+
+  <!-- (d) add / edit product -->
+  <section id="view-dodaj" class="view">
+    <h2 id="form-tytul">Nowy produkt</h2>
+    <form id="product-form" autocomplete="off">
+      <input type="hidden" id="oryginalna-nazwa">
+      <label>Nazwa produktu
+        <input type="text" id="f-nazwa" required placeholder="np. Apple iPhone 15 128GB">
+      </label>
+      <label>Próg cenowy (zł, opcjonalnie)
+        <input type="number" id="f-prog" step="0.01" min="0" placeholder="np. 2799">
+      </label>
+      <label>URL Ceneo (opcjonalnie)
+        <input type="url" id="f-ceneo" placeholder="https://www.ceneo.pl/…">
+      </label>
+      <div id="shop-inputs"></div>
+      <div class="form-actions">
+        <button type="submit" class="primary">Zapisz</button>
+        <button type="button" id="btn-form-reset" class="secondary">Wyczyść</button>
+      </div>
+      <p id="form-msg" class="msg"></p>
+    </form>
+  </section>
+
+  <!-- (e) settings / notifications -->
+  <section id="view-ustawienia" class="view">
+    <h2>Powiadomienia</h2>
+    <button id="btn-push" class="primary wide">Włącz powiadomienia</button>
+    <button id="btn-test" class="secondary wide">Wyślij powiadomienie testowe</button>
+    <p id="push-msg" class="msg"></p>
+    <div class="info">
+      <h3>iOS — wymagania Web Push</h3>
+      <ol>
+        <li>iOS 16.4 lub nowszy.</li>
+        <li>Otwórz tę stronę w Safari i użyj <em>Udostępnij → Dodaj do ekranu początkowego</em>.</li>
+        <li>Uruchom aplikację z ekranu początkowego (nie z Safari) i dopiero wtedy kliknij
+          „Włącz powiadomienia”.</li>
+        <li>Zezwól na powiadomienia w oknie systemowym; później można je zmienić w
+          <em>Ustawienia → Powiadomienia → Łowca Cen</em>.</li>
+      </ol>
+      <p>Jeśli Web Push nie działa, użyj kanału <strong>ntfy</strong> (ustaw <code>ntfy_topic</code>
+        w config.json i zasubskrybuj temat w aplikacji ntfy).</p>
+    </div>
+    <h2>Stan</h2>
+    <div id="status-box" class="info"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

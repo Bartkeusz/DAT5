@@ -1,0 +1,13 @@
+ceny.db
+ceny.db-wal
+ceny.db-shm
+venv/
+.venv/
+__pycache__/
+*.pyc
+logs/
+*.log
+# Local configuration with real VAPID keys / ntfy topic.
+# config.json is committed as a working example - keep secrets out of git
+# by using config.local.json (LOWCA_CONFIG=config.local.json) if you prefer.
+config.local.json

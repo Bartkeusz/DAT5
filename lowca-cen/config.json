@@ -1,0 +1,51 @@
+{
+  "interwal_minut": 15,
+  "prog_spadku_procent": 20,
+  "prog_ceneo_procent": 85,
+  "ntfy_topic": "",
+  "vapid_keys": {
+    "public_key": "",
+    "private_key": "",
+    "subject": "mailto:lowca-cen@example.com"
+  },
+  "opoznienie_min_s": 2.0,
+  "opoznienie_max_s": 5.0,
+  "timeout_s": 15,
+  "retry": 1,
+  "dedup_godzin": 6,
+  "okno_mediany_dni": 14,
+  "min_pomiarow_mediany": 5,
+  "selektory": {},
+  "products": [
+    {
+      "nazwa": "Apple iPhone 15 128GB",
+      "prog_ceny": 2799.0,
+      "url_ceneo": "https://www.ceneo.pl/121566356",
+      "urls": {
+        "x-kom": "https://www.x-kom.pl/p/1163748-smartfon-telefon-apple-iphone-15-128gb-black.html",
+        "mediaexpert": "https://www.mediaexpert.pl/smartfony-i-zegarki/smartfony/smartfon-apple-iphone-15-128gb-czarny",
+        "euro": "https://www.euro.com.pl/telefony-komorkowe/apple-iphone-15-128gb-czarny.bhtml",
+        "morele": "https://www.morele.net/smartfon-apple-iphone-15-128gb-black-mtp03px-a-11661375/"
+      }
+    },
+    {
+      "nazwa": "Sony WH-1000XM5",
+      "prog_ceny": 1199.0,
+      "url_ceneo": "https://www.ceneo.pl/113442821",
+      "urls": {
+        "x-kom": "https://www.x-kom.pl/p/1077800-sluchawki-bezprzewodowe-sony-wh-1000xm5-czarne.html",
+        "mediaexpert": "https://www.mediaexpert.pl/audio-i-sluchawki/sluchawki/sluchawki-sony-wh-1000xm5-czarny",
+        "morele": "https://www.morele.net/sluchawki-sony-wh-1000xm5-czarne-wh1000xm5b-ce7-7285294/"
+      }
+    },
+    {
+      "nazwa": "LEGO 42143 Ferrari Daytona SP3",
+      "prog_ceny": 1499.0,
+      "url_ceneo": null,
+      "urls": {
+        "morele": "https://www.morele.net/klocki-lego-technic-ferrari-daytona-sp3-42143-6420323/",
+        "euro": "https://www.euro.com.pl/klocki/lego-42143-technic-ferrari-daytona-sp3.bhtml"
+      }
+    }
+  ]
+}

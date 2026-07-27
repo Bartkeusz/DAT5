@@ -1,0 +1,9 @@
+# Lowca Cen - Python dependencies (Python 3.11+)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+apscheduler>=3.10,<4.0
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+pywebpush>=1.14
+Pillow>=10.0
